@@ -1,293 +1,257 @@
+/* PeerPulse - Registration page */
 
-/* =========================================
-   PEERPULSE - REGISTRATION PAGE
-========================================= */
+/* Basics */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-/* Registration page background */
-
-body:has(form fieldset) {
-    background: #f1f5ff;
-    color: #475569;
-    font-family: 'Segoe UI', Arial, sans-serif;
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7ff;
+    color: #333333;
+    line-height: 1.6;
 }
 
 /* Header */
-
-body:has(form fieldset) header {
-    background: linear-gradient(120deg, #312e81, #5146e5);
-    color: white;
+header {
+    background: #5146e5;
+    color: #ffffff;
     padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
-body:has(form fieldset) header h1 {
-    color: white;
-    font-size: 30px;
+header h1 {
+    font-size: 28px;
+    color: #ffffff;
+    margin: 0;
 }
 
-body:has(form fieldset) nav {
+nav {
     display: flex;
-    gap: 22px;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
-body:has(form fieldset) nav a {
-    color: white;
+nav a {
+    color: #ffffff;
     text-decoration: none;
-    font-weight: 600;
-    transition: 0.3s ease;
+    font-weight: bold;
 }
 
-body:has(form fieldset) nav a:hover {
-    color: #facc15;
+nav a:hover {
+    text-decoration: underline;
 }
 
-/* Registration heading */
-
-body:has(form fieldset) > h1 {
+/* Page heading */
+body > h1 {
     text-align: center;
+    font-size: 34px;
     color: #172554;
-    font-size: 36px;
-    margin-top: 40px;
+    margin: 40px 20px 10px;
 }
 
-body:has(form fieldset) > p {
+body > p {
     text-align: center;
-    color: #64748b;
-    font-size: 16px;
-    margin: 10px 15px 30px;
+    margin: 0 20px 25px;
 }
 
-/* Registration form */
-
-body:has(form fieldset) form {
-    max-width: 850px;
-    margin: 30px auto 60px;
+/* Form */
+form {
+    max-width: 700px;
+    margin: 20px auto 40px;
     padding: 0 20px;
 }
 
-/* Fieldset cards */
-
-body:has(form fieldset) fieldset {
-    background: white;
-    border: 1px solid #dbe3f0;
-    border-radius: 15px;
-    padding: 30px;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-    transition: 0.3s ease;
+/* Boxes */
+fieldset {
+    background: #ffffff;
+    border: none;
+    border-top: 5px solid #5146e5;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    padding: 15px 30px 30px;
+    margin-bottom: 30px;
 }
 
-body:has(form fieldset) fieldset:hover {
-    box-shadow: 0 8px 25px rgba(81,70,229,0.12);
+fieldset br {
+    display: none;
 }
 
-/* Legends */
-
-body:has(form fieldset) legend {
+legend {
     background: #5146e5;
-    color: white;
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-size: 17px;
-    font-weight: 700;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 6px 20px;
+    border-radius: 20px;
 }
 
-/* Labels */
-
-body:has(form fieldset) label {
-    display: inline-block;
+/* Labels and fields */
+label {
+    display: block;
+    font-weight: bold;
     color: #172554;
-    font-weight: 600;
-    margin-bottom: 8px;
+    margin: 18px 0 6px;
 }
 
-/* Text, email, number, tel and file inputs */
-
-body:has(form fieldset) input:not([type="radio"]):not([type="checkbox"]) {
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+select,
+textarea {
+    display: block;
     width: 100%;
     padding: 12px 14px;
-    border: 1.5px solid #cbd5e1;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
+    background: #f8fafc;
     font-size: 15px;
-    font-family: inherit;
-    background: #f8faff;
-    transition: all 0.3s ease;
+    font-family: Arial, sans-serif;
+    color: #333333;
 }
 
-/* Focus effect */
+textarea {
+    resize: vertical;
+}
 
-body:has(form fieldset) input:focus,
-body:has(form fieldset) select:focus,
-body:has(form fieldset) textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
     outline: none;
     border-color: #5146e5;
-    box-shadow: 0 0 0 3px rgba(81,70,229,0.12);
-    background: white;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(81, 70, 229, 0.2);
 }
 
-/* File upload */
+/* Wrong value */
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+    border-color: #dc2626;
+}
 
-body:has(form fieldset) input[type="file"] {
+/* File upload box */
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 6px 0 10px;
+    border: 2px dashed #5146e5;
+    border-radius: 8px;
+    background: #eef0ff;
+    font-size: 14px;
+}
+
+input[type="file"]::file-selector-button {
+    background: #5146e5;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-right: 12px;
     cursor: pointer;
 }
 
-/* Profile picture */
-
-body:has(form fieldset) figure {
-    text-align: center;
-    margin: 20px auto;
-}
-
-body:has(form fieldset) figure figcaption {
-    color: #5146e5;
-    margin-bottom: 12px;
-}
-
-body:has(form fieldset) #display {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 5px solid #5146e5;
-    box-shadow: 0 5px 15px rgba(81,70,229,0.2);
-}
-
-/* Select dropdown */
-
-body:has(form fieldset) select {
-    width: 100%;
-    padding: 12px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    background: #f8faff;
-    color: #475569;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-/* Textarea */
-
-body:has(form fieldset) textarea {
-    width: 100%;
-    min-height: 100px;
-    padding: 12px 14px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 15px;
-    resize: vertical;
-    background: #f8faff;
-    transition: 0.3s ease;
-}
-
-/* Radio buttons */
-
-body:has(form fieldset) input[type="radio"] {
+/* Radio buttons and checkbox */
+input[type="radio"],
+input[type="checkbox"] {
     accent-color: #5146e5;
-    width: 17px;
-    height: 17px;
-    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
     vertical-align: middle;
 }
 
-body:has(form fieldset) input[type="radio"] + label {
-    margin-left: 7px;
-    cursor: pointer;
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    display: inline;
+    font-weight: normal;
+    color: #333333;
+    margin-right: 20px;
+}
+
+fieldset p {
+    font-weight: bold;
+    color: #172554;
+    margin: 20px 0 8px;
+}
+
+/* Profile picture */
+figure {
+    text-align: center;
+    margin: 15px 0;
+}
+
+figure img {
+    display: block;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #5146e5;
+    margin: 10px auto 0;
 }
 
 /* Buttons */
-
-body:has(form fieldset) button {
+button {
     background: #5146e5;
-    color: white;
-    padding: 13px 25px;
+    color: #ffffff;
     border: none;
     border-radius: 8px;
+    padding: 12px 26px;
     font-size: 15px;
-    font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
+    margin: 25px 10px 0 0;
 }
 
-body:has(form fieldset) button:hover {
-    background: #312e81;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(81,70,229,0.2);
+button:hover {
+    background: #172554;
 }
 
-/* Required fields */
+button[type="reset"] {
+    background: #6b7280;
+}
 
-body:has(form fieldset) input:required:focus {
-    border-color: #5146e5;
+button[type="reset"]:hover {
+    background: #374151;
 }
 
 /* Footer */
-
-body:has(form fieldset) footer {
+footer {
     background: #172554;
-    color: white;
+    color: #ffffff;
     text-align: center;
-    padding: 25px;
+    padding: 25px 15px;
 }
 
-body:has(form fieldset) footer p {
-    margin: 5px;
-}
-
-/* Responsive design */
-
+/* Mobile */
 @media (max-width: 768px) {
-
-    body:has(form fieldset) header {
+    header {
         flex-direction: column;
         text-align: center;
     }
 
-    body:has(form fieldset) nav {
+    nav {
         justify-content: center;
-        gap: 12px;
     }
 
-    body:has(form fieldset) > h1 {
-        font-size: 29px;
+    body > h1 {
+        font-size: 28px;
     }
 
-    body:has(form fieldset) form {
-        padding: 0 15px;
+    fieldset {
+        padding: 10px 20px 25px;
     }
 
-    body:has(form fieldset) fieldset {
-        padding: 22px 17px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    body:has(form fieldset) nav a {
-        font-size: 13px;
-    }
-
-    body:has(form fieldset) fieldset {
-        padding: 20px 14px;
-    }
-
-    body:has(form fieldset) legend {
-        font-size: 15px;
-    }
-
-    body:has(form fieldset) button {
+    button {
         width: 100%;
-    }
-
-    body:has(form fieldset) #display {
-        width: 120px;
-        height: 120px;
+        margin-right: 0;
     }
 }
