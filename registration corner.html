@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <title>PeerPulse - Registration</title>
@@ -18,15 +18,13 @@
 
         <nav>
 
-            <a href="index.html">Home</a>
+           <a href="index.html">Home</a>
 
             <a href="browse.html">Browse Tutors</a>
 
             <a href="sessions.html">My Sessions</a>
 
-            <a href="profile.html">Your Profile</a>
-
-            <a href="registration.html">Register</a>
+            <a href="registration corner.html">Register</a>
 
         </nav>
 
@@ -37,12 +35,15 @@
         <h1><b>Create Your Account</b></h1>
 
         <p>
-            Join PeerPulse and start learning or teaching
-            the fellow students.
+            Join PeerPulse as a student and start learning
+            from your fellow students.
         </p>
 
 
-        <form action="#" method="post">
+        <form id="registerForm" action="#" method="post" autocomplete="on">
+
+            <!-- Role is fixed as Student -->
+            <input type="hidden" name="role" value="Student">
 
 
             <fieldset>
@@ -51,7 +52,7 @@
 
                 <br><br>
 
-                <label for="profile">Upload your profile picture</label> 
+                <label for="profile">Upload your profile picture</label>
                 <input id="profile" type="file" accept="image/*" name="picture">
 
                 <figure>
@@ -62,7 +63,11 @@
                 <br><br>
 
                 <label for="name">Full Name:</label>
-                <input type="text" id="name" name="username" placeholder="Enter your name" required>
+                <input type="text" id="name" name="username"
+                placeholder="Enter your name"
+                pattern="[A-Za-z ]{3,40}"
+                title="Use only letters and spaces (3 to 40 characters)"
+                minlength="3" maxlength="40" required autofocus>
 
                 <br><br>
 
@@ -72,18 +77,25 @@
                 <br><br>
 
                 <label for="email">Email Address:</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <input type="email" id="email" name="email"
+                placeholder="example@college.edu"
+                pattern="[a-zA-Z0-9._]+@[a-zA-Z0-9]+(\.[a-zA-Z]{2,})+"
+                title="Enter a valid email like name@college.edu" required>
 
                 <br><br>
 
                 <label for="mobile">Mobile Number:</label>
-                <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" required>
+                <input type="tel" id="mobile" name="mobile"
+                placeholder="10-digit mobile number"
+                pattern="[6-9][0-9]{9}"
+                title="Enter a 10-digit number starting with 6, 7, 8 or 9"
+                maxlength="10" required>
 
                 <br><br>
 
                 <label for="qualification">Current Qualification:</label>
-                <input id="qualification" type="text" list="qualify" name="qualification" 
-                placeholder="Enter your current qualification">
+                <input id="qualification" type="text" list="qualify" name="qualification"
+                placeholder="Enter your current qualification" required>
 
                 <datalist id="qualify">
                     <option value="School Student"></option>
@@ -98,30 +110,33 @@
             <br>
 
 
-            <!--role-->
+            <!-- Account security -->
 
             <fieldset>
 
-                <legend>Choose Your Role</legend>
+                <legend>Account Security</legend>
 
-                <p>Opt for the role in which you can excel.</p>
+                <br>
 
-                <input type="radio" id="student" name="role" value="Student">
-
-                <label for="student">Student</label>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password"
+                placeholder="Create a password"
+                pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,20}"
+                title="8 to 20 characters with at least one letter and one number"
+                minlength="8" maxlength="20" required>
 
                 <br><br>
 
-                <input type="radio" id="tutor" name="role" value="Tutor">
-
-                <label for="tutor">Tutor</label>
+                <label for="confirm">Confirm Password:</label>
+                <input type="password" id="confirm" name="confirm"
+                placeholder="Re-enter your password"
+                minlength="8" maxlength="20" required>
 
             </fieldset>
 
 
             <br>
 
-            <!--change the interface into one--> 
 
             <!-- learning info -->
 
@@ -135,7 +150,8 @@
 
                 <br><br>
 
-                <select id="domain" name="domains">
+                <select id="domain" name="domains" required>
+                    <option value="">-- Choose a domain --</option>
                     <option value="data structures">Data Structures</option>
                     <option value="DBMS">DBMS</option>
                     <option value="frontend">Frontend Web Development</option>
@@ -145,7 +161,7 @@
                     <option value="algorithms">Algorithms</option>
                     <option value="programming language">Programming Language</option>
                 </select>
-                
+
                 <br><br>
 
                 <label for="learn">Skills You Want to Learn:</label>
@@ -153,26 +169,33 @@
                 <br><br>
 
                 <textarea id="learn" name="learning" rows="4" cols="30"
-                placeholder="Example: Python, SQL, Flask"></textarea>
-
+                placeholder="Example: Python, SQL, Flask"
+                minlength="3" maxlength="150" required></textarea>
 
                 <br><br>
-
 
                 <label for="method">Select your preferred way of learning:</label>
 
                 <br><br>
 
-                <select id="method" name="learning">
+                <select id="method" name="method" required>
+                    <option value="">-- Choose a method --</option>
                     <option value="project">Project-Based learning</option>
                     <option value="concept">Concept-Based learning</option>
                 </select>
-                
+
                 <br><br>
 
-               <button type="submit"><b>Create the account</b></button>
+                <p>Preferred session time:</p>
 
-                <br>
+                <input type="radio" id="morning" name="time" value="Morning" required>
+                <label for="morning">Morning</label>
+
+                <input type="radio" id="afternoon" name="time" value="Afternoon">
+                <label for="afternoon">Afternoon</label>
+
+                <input type="radio" id="evening" name="time" value="Evening">
+                <label for="evening">Evening</label>
 
             </fieldset>
 
@@ -180,72 +203,25 @@
             <br>
 
 
-            <!-- Teaching Information -->
+            <!-- Submit section -->
 
             <fieldset>
 
-                <legend>Teaching Information</legend>
+                <legend>Confirmation</legend>
 
                 <br>
 
-                 <label for="domain">Select your teaching domain:</label>
-
-                 <br><br>
-
-                 <select id="domain" name="domains">
-                    <option value="data structures">Data Structures</option>
-                    <option value="DBMS">DBMS</option>
-                    <option value="frontend">Frontend Web Development</option>
-                    <option value="backend">Backend Web Development</option>
-                    <option value="design">UI/UX design</option>
-                    <option value="full stack">Full Stack Web Development</option>
-                    <option value="algorithms">Algorithms</option>
-                    <option value="programming language">Programming Language</option>
-                </select>
-                
-                <br><br>
-
-                <label for="learn">Skills You can Teach:</label>
+                <input type="checkbox" id="agree" name="agree" required>
+                <label for="agree">I confirm that the information given above is correct.</label>
 
                 <br><br>
 
-                <textarea id="learn" name="learning" rows="4" cols="30"
-                placeholder="Example: Python, SQL, Flask"></textarea>
+                <button type="submit"><b>Create the account</b></button>
 
-
-                <br><br>
-
-
-                <label for="method">Select your preferred way of teaching:</label>
-
-                <br><br>
-
-                <select id="method" name="way">
-                    <option value="project">Project-Based learning</option>
-                    <option value="concept">Concept-Based learning</option>
-                </select>
-
-
-                <br><br>
-
-                <label for="experience">Teaching Experience:</label>
-
-                <br><br>
-
-                <select id="experience" name="experience">
-
-                    <option value="">Select Experience</option>
-                    <option value="beginner">Beginner</option>
-                    <option value="intermediate">Intermediate</option>
-                    <option value="experienced">Experienced</option>
-
-                </select>
-
-                <br><br>
-
-                   <button type="submit"><b>Create the account</b></button>
+                <button type="reset"><b>Clear the form</b></button>
 
                 <br>
+
             </fieldset>
 
         </form>
@@ -255,7 +231,7 @@
     <footer>
 
         <p><i>© 2026 PeerPulse. All Rights Reserved.</i></p>
-        
+
         <p><i>Learn Together. Grow Together.</i></p>
 
     </footer>
@@ -264,4 +240,3 @@
 </body>
 
 </html>
-
